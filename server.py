@@ -45,6 +45,35 @@ def index():
     return send_from_directory(app.root_path, "index.html")
 
 
+@app.get("/manifest.json")
+def manifest():
+    response = send_from_directory(
+        app.root_path, "manifest.json", mimetype="application/manifest+json"
+    )
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
+@app.get("/sw.js")
+def service_worker():
+    response = send_from_directory(
+        app.root_path, "sw.js", mimetype="application/javascript"
+    )
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
+
+@app.get("/icon-192.png")
+def icon_192():
+    return send_from_directory(app.root_path, "icon-192.png", mimetype="image/png")
+
+
+@app.get("/icon-512.png")
+def icon_512():
+    return send_from_directory(app.root_path, "icon-512.png", mimetype="image/png")
+
+
 @app.post("/chat")
 def chat():
     payload = request.get_json(silent=True)
@@ -167,4 +196,5 @@ def tts():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    app.run(host="0.0.0.0", port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)

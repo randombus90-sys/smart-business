@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7fbfc">
+  <meta name="theme-color" content="#0ea5e9">
   <meta name="description" content="Painless dentistry and advanced skin care in Panampilly Nagar, Kochi. Book your GlowCare consultation on WhatsApp.">
   <title>GlowCare Dental &amp; Skin Clinic | Kochi</title>
+  <link rel="manifest" href="/manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { --accent: #0ea5e9; --ink: #122a35; --muted: #647982; --paper: #f7fbfc; }
@@ -348,6 +349,14 @@
     } else {
       voiceButton.title = 'Voice input is not supported in this browser';
       voiceButton.addEventListener('click', () => addChatMessage('Voice input is not supported in this browser. You can type your message instead.', 'assistant'));
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((error) => {
+          console.error('Service worker registration failed:', error);
+        });
+      });
     }
   </script>
 </body>
