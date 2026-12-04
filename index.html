@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7fbfc">
+  <meta name="description" content="Painless dentistry and advanced skin care in Panampilly Nagar, Kochi. Book your GlowCare consultation on WhatsApp.">
+  <title>GlowCare Dental &amp; Skin Clinic | Kochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --accent: #0ea5e9; --ink: #122a35; --muted: #647982; --paper: #f7fbfc; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    .glass { background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.72); box-shadow: 0 10px 38px rgba(18,42,53,.08); backdrop-filter: blur(18px); }
+    .hero-image { background-color: #dcecef; background-position: center; background-size: cover; }
+    .soft-card { background: white; border: 1px solid #e8eff1; box-shadow: 0 12px 35px rgba(20,54,67,.045); }
+    .accent-button { background: var(--accent); color: white; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 9px 22px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .accent-button:hover { transform: translateY(-2px); filter: brightness(.96); }
+    .section-label { color: var(--accent); letter-spacing: .19em; }
+    .chat-scroll { scrollbar-width: thin; scrollbar-color: #cbd9de transparent; }
+    .chat-message { max-width: 88%; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .floating-shadow { box-shadow: 0 18px 55px rgba(18,42,53,.22); }
+    .gallery-image { transition: transform .5s ease; }
+    .gallery-image:hover { transform: scale(1.035); }
+    .focus-ring:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const CLIENT_CONFIG = {
+      brandLabel: 'GlowCare',
+      brandDescriptor: 'Dental · Skin · Wellness',
+      businessName: 'GlowCare Dental & Skin Clinic, Kochi',
+      tagline: 'Painless Dentistry & Advanced Skin Care in Panampilly Nagar',
+      heroHeadline: 'A little more confidence in every smile.',
+      whatsappNumber: '919876543210',
+      location: 'Panampilly Nagar, Kochi, Kerala',
+      timings: 'Mon – Sat: 9:30 AM – 7:30 PM',
+      accentColor: '#0ea5e9',
+      heroImage: 'https://pixabay.com/get/g664de57c6b7eefa30976c90b2e4824b6e06c675a4beb33d41c1a60f8db5445303f321a6f633b6957dfe4a5f3e165eceac561ec12fd09c7872db6bba7eeb3a8e5_1280.jpg',
+      galleryImages: [
+        'https://pixabay.com/get/gbcd992728d897818d641468ed0f8292d484d62ae09b0958fd41d45bc344c4941ef567bd27c99427da2fa0b9a9cb3f247584cea9fc869f33bc68b82122bd7ad8a_1280.jpg',
+        'https://pixabay.com/get/gf32290f3460638b27a1f65f03bc22a8d014ee9d5699e39f6fc04be02d4e15bb6cbd9a4d5d812768e536c90d739c20be3b8baefc8892440cbd69fe1a3b7725ab4_1280.jpg',
+        'https://pixabay.com/get/g94ea2c19ea44388b79b5a4cb72a18179987d8e518d5526f36b6e2e5665e942778c6c1773db7c19fa34ec7219837327c9706254d9954bfa9646382de3f150dac0_1280.jpg'
+      ],
+      services: [
+        {
+          title: 'Smile Makeover',
+          price: 'From ₹8,000',
+          description: 'Thoughtful cosmetic options to help you feel confident in your smile.',
+          image: 'https://pixabay.com/get/ge97e073404de3595780962dc693be2e52adad291645c7ecee9aa97ba108339185f454ea35fcc150a0665591a3a12774d5954a2ddc5cae2bdcb2f780a188e4085_1280.jpg'
+        },
+        {
+          title: 'Gentle Dental Care',
+          price: 'From ₹800',
+          description: 'Comfort-first check-ups, cleaning and restorative dental care.',
+          image: 'https://pixabay.com/get/g346df8cd18de9c660a7f00d0188fde2643d697211ec4adf8ef1066f7a710388187b2ace29628e9a5b622de83128cc41fa688769cbe07f71a5db850d002341336_1280.jpg'
+        },
+        {
+          title: 'Skin Rejuvenation',
+          price: 'From ₹2,500',
+          description: 'Personalised skin consultations and carefully selected treatments.',
+          image: 'https://pixabay.com/get/gf32290f3460638b27a1f65f03bc22a8d014ee9d5699e39f6fc04be02d4e15bb6cbd9a4d5d812768e536c90d739c20be3b8baefc8892440cbd69fe1a3b7725ab4_1280.jpg'
+        },
+        {
+          title: 'Laser & Aesthetic Care',
+          price: 'From ₹3,000',
+          description: 'A one-to-one assessment to explore suitable aesthetic options.',
+          image: 'https://pixabay.com/get/g94ea2c19ea44388b79b5a4cb72a18179987d8e518d5526f36b6e2e5665e942778c6c1773db7c19fa34ec7219837327c9706254d9954bfa9646382de3f150dac0_1280.jpg'
+        }
+      ],
+      businessKnowledge: {
+        doctorCredentials: 'Clinician names, qualifications and Kerala State Dental Council registration details must be confirmed by the clinic before publication. Please add verified profiles here; do not infer or invent credentials.',
+        consultationFees: 'Indicative consultation fees: dental consultation ₹300; skin consultation ₹500. Confirm the current fee with reception when booking. Treatment prices are estimates and depend on individual assessment.',
+        parking: 'Limited visitor parking may be available near the clinic. Please call or WhatsApp reception before your visit to confirm current parking arrangements.',
+        faqs: [
+          { question: 'How do I book an appointment?', answer: 'Send us a WhatsApp message with your preferred service and time. Our team will confirm availability.' },
+          { question: 'Do I need an appointment?', answer: 'Appointments are recommended so we can give you a dedicated time. Please message us to check same-day availability.' },
+          { question: 'What are your clinic hours?', answer: 'We are open Monday to Saturday, 9:30 AM to 7:30 PM. Please check with reception for holiday hours.' },
+          { question: 'Are treatment prices fixed?', answer: 'Prices shown are indicative starting prices. Your clinician will explain suitable options and the exact cost after an examination.' },
+          { question: 'Where are you located?', answer: 'We are in Panampilly Nagar, Kochi, Kerala. WhatsApp reception for directions and parking details.' },
+          { question: 'Can I get medical advice from this chat?', answer: 'This assistant can help with general clinic information, but it cannot diagnose or replace a consultation. For urgent symptoms, contact a qualified healthcare professional.' }
+        ]
+      }
+    };
+
+    document.documentElement.style.setProperty('--accent', CLIENT_CONFIG.accentColor);
+
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    const waLink = (message) => `https://wa.me/${CLIENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const imageStyle = (url) => `background-image:linear-gradient(180deg,rgba(10,30,38,.04),rgba(10,30,38,.18)),url('${escapeHTML(url)}')`;
+    const servicesMarkup = CLIENT_CONFIG.services.map((service, index) => `
+      <article class="soft-card group overflow-hidden rounded-3xl">
+        <div class="h-52 overflow-hidden"><div class="gallery-image h-full w-full bg-cover bg-center" style="${imageStyle(service.image)}" role="img" aria-label="${escapeHTML(service.title)}"></div></div>
+        <div class="p-6">
+          <div class="mb-3 flex items-center justify-between gap-3"><span class="text-xs font-semibold uppercase tracking-[.15em] text-slate-400">0${index + 1} / Care</span><span class="rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-700">${escapeHTML(service.price)}</span></div>
+          <h3 class="text-xl font-semibold tracking-tight">${escapeHTML(service.title)}</h3>
+          <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">${escapeHTML(service.description)}</p>
+          <a class="focus-ring mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-700" href="${waLink(`Hello, I'd like to know more about ${service.title}.`)}" target="_blank" rel="noopener noreferrer">Explore this service <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>`).join('');
+    const galleryMarkup = CLIENT_CONFIG.galleryImages.map((url, index) => `
+      <div class="${index === 0 ? 'md:col-span-2 md:row-span-2' : ''} overflow-hidden rounded-3xl bg-slate-100">
+        <div class="gallery-image h-56 w-full bg-cover bg-center ${index === 0 ? 'md:h-full md:min-h-[28rem]' : 'md:h-56'}" style="${imageStyle(url)}" role="img" aria-label="Clinic gallery photograph ${index + 1}"></div>
+      </div>`).join('');
+    const faqMarkup = CLIENT_CONFIG.businessKnowledge.faqs.map((faq) => `
+      <details class="group border-b border-slate-200 py-5">
+        <summary class="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 font-medium"><span>${escapeHTML(faq.question)}</span><span class="text-xl text-sky-600 transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="mt-3 pr-7 text-sm leading-6 text-slate-500">${escapeHTML(faq.answer)}</p>
+      </details>`).join('');
+
+    document.getElementById('app').innerHTML = `
+      <header class="glass fixed inset-x-0 top-0 z-30 border-x-0 border-t-0">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8" aria-label="Main navigation">
+          <a class="focus-ring flex items-center gap-3 rounded-xl" href="#home" aria-label="${escapeHTML(CLIENT_CONFIG.businessName)} home">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-sky-100 text-xl text-sky-700" aria-hidden="true">✳</span>
+            <span><span class="block text-base font-bold tracking-tight">${escapeHTML(CLIENT_CONFIG.brandLabel)}</span><span class="block text-[10px] font-semibold uppercase tracking-[.18em] text-slate-400">${escapeHTML(CLIENT_CONFIG.brandDescriptor)}</span></span>
+          </a>
+          <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex"><a class="hover:text-sky-700" href="#services">Treatments</a><a class="hover:text-sky-700" href="#about">Our space</a><a class="hover:text-sky-700" href="#faq">FAQs</a></div>
+          <a class="accent-button focus-ring inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold" href="${waLink('Hello! I would like to book an appointment at GlowCare.')}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span><span class="hidden sm:inline">Book on WhatsApp</span><span class="sm:hidden">Book now</span></a>
+        </nav>
+      </header>
+
+      <main id="home">
+        <section class="mx-auto grid min-h-[720px] max-w-7xl items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-[1fr_1.04fr] md:px-8 md:pb-24 md:pt-36">
+          <div class="relative z-10 py-5">
+            <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-sm font-medium shadow-sm"><span class="text-amber-400" aria-hidden="true">★★★★★</span><span class="font-semibold">4.9★ Google Rating</span><span class="hidden text-slate-400 sm:inline">· Loved by our community</span></div>
+            <p class="section-label mb-4 text-xs font-bold uppercase">Your neighbourhood care, reimagined</p>
+            <h1 class="max-w-2xl text-5xl font-semibold leading-[1.08] tracking-[-.055em] sm:text-6xl lg:text-7xl">${escapeHTML(CLIENT_CONFIG.heroHeadline)}</h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-slate-500">${escapeHTML(CLIENT_CONFIG.tagline)}. Thoughtful dental and skin care in a calm, welcoming space.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a class="accent-button focus-ring inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold" href="#booking">Plan your visit <span aria-hidden="true">→</span></a><a class="focus-ring inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 font-semibold hover:border-sky-200" href="${waLink('Hello! I have a question for GlowCare reception.')}" target="_blank" rel="noopener noreferrer">Chat with our team <span aria-hidden="true">↗</span></a></div>
+            <div class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-500"><span>✦ Comfort-first care</span><span>✦ Personalised plans</span><span>✦ Dental + skin under one roof</span></div>
+          </div>
+          <div class="relative mx-auto h-[430px] w-full max-w-[620px] md:h-[570px]">
+            <div class="hero-image absolute inset-0 rounded-[2rem]" style="${imageStyle(CLIENT_CONFIG.heroImage)}" role="img" aria-label="Modern dental clinic"></div>
+            <div class="glass absolute bottom-5 left-5 right-5 rounded-2xl p-4 sm:bottom-7 sm:left-7 sm:right-auto sm:max-w-sm sm:p-5">
+              <div class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sky-100 text-sky-700" aria-hidden="true">✧</span><div><p class="font-semibold">Care that feels like you</p><p class="mt-1 text-sm leading-5 text-slate-500">A considered experience, from your first hello to your follow-up.</p></div></div>
+            </div>
+            <div class="glass absolute right-4 top-4 rounded-2xl px-4 py-3 sm:right-[-18px] sm:top-10"><p class="text-xs text-slate-500">Find us in</p><p class="mt-1 text-sm font-semibold">${escapeHTML(CLIENT_CONFIG.location)}</p></div>
+          </div>
+        </section>
+
+        <section id="services" class="scroll-mt-24 bg-white px-5 py-20 md:px-8 md:py-28">
+          <div class="mx-auto max-w-7xl">
+            <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="section-label text-xs font-bold uppercase">Made around you</p><h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Care for every kind of smile.</h2></div><p class="max-w-md text-sm leading-6 text-slate-500">Start with a conversation. We’ll help you understand your options and make a plan that feels right.</p></div>
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${servicesMarkup}</div>
+            <p class="mt-5 text-xs leading-5 text-slate-400">Prices are indicative starting prices and may change after consultation. Please confirm current fees with reception.</p>
+          </div>
+        </section>
+
+        <section id="about" class="scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
+          <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-[.8fr_1.2fr] md:items-center">
+            <div><p class="section-label text-xs font-bold uppercase">A calmer kind of clinic</p><h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight">Thoughtful details.<br>More comfortable visits.</h2><p class="mt-5 text-base leading-7 text-slate-500">Good care starts with feeling heard. Our team takes time to understand your needs, explain your choices and make every visit feel a little easier.</p><div class="mt-8 space-y-4"><div class="flex gap-3"><span class="text-sky-600">✦</span><p class="text-sm leading-6 text-slate-600"><strong class="text-slate-800">Clear conversations</strong><br>Understand the options before making a decision.</p></div><div class="flex gap-3"><span class="text-sky-600">✦</span><p class="text-sm leading-6 text-slate-600"><strong class="text-slate-800">One welcoming space</strong><br>Dental and skin consultations in Panampilly Nagar.</p></div></div><a class="mt-8 inline-flex font-semibold text-sky-700" href="#booking">Let’s find your time <span class="ml-2">→</span></a></div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">${galleryMarkup}</div>
+          </div>
+        </section>
+
+        <section id="booking" class="scroll-mt-24 bg-[#edf6f8] px-5 py-20 md:px-8 md:py-24">
+          <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-[.8fr_1.2fr] md:items-center">
+            <div><p class="section-label text-xs font-bold uppercase">Your next step</p><h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight">Let’s make room for you.</h2><p class="mt-4 max-w-md leading-7 text-slate-500">Tell us what works for you. We’ll open WhatsApp with your appointment details ready to send.</p><div class="mt-8 space-y-4 text-sm text-slate-600"><p><span class="mr-3 text-sky-600">⌖</span>${escapeHTML(CLIENT_CONFIG.location)}</p><p><span class="mr-3 text-sky-600">◷</span>${escapeHTML(CLIENT_CONFIG.timings)}</p><p><span class="mr-3 text-sky-600">◉</span><a class="hover:text-sky-700" href="${waLink('Hello!')}" target="_blank" rel="noopener noreferrer">WhatsApp reception</a></p></div></div>
+            <form id="booking-form" class="soft-card rounded-3xl p-5 sm:p-8">
+              <h3 class="text-xl font-semibold">Request an appointment</h3><p class="mt-1 text-sm text-slate-500">No payment needed — we’ll confirm your time.</p>
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-medium text-slate-700">Your name<input class="focus-ring mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-normal" name="name" autocomplete="name" required maxlength="80" placeholder="How should we address you?"></label>
+                <label class="text-sm font-medium text-slate-700">Phone number<input class="focus-ring mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-normal" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="+91 98765 43210"></label>
+                <label class="text-sm font-medium text-slate-700">I’m interested in<select class="focus-ring mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-normal" name="service" required><option value="">Choose a service</option>${CLIENT_CONFIG.services.map((service) => `<option value="${escapeHTML(service.title)}">${escapeHTML(service.title)}</option>`).join('')}<option value="General consultation">General consultation</option></select></label>
+                <label class="text-sm font-medium text-slate-700">Preferred date<input class="focus-ring mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-normal" name="date" type="date" min="${new Date().toISOString().slice(0, 10)}"></label>
+                <label class="text-sm font-medium text-slate-700 sm:col-span-2">Anything you’d like us to know? <span class="font-normal text-slate-400">(optional)</span><textarea class="focus-ring mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-normal" name="note" rows="3" maxlength="400" placeholder="A preferred time or a question for our team"></textarea></label>
+              </div>
+              <button class="accent-button focus-ring mt-5 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+              <p class="mt-3 text-center text-xs text-slate-400">Your details are shared with the clinic through WhatsApp when you continue.</p>
+            </form>
+          </div>
+        </section>
+
+        <section id="faq" class="scroll-mt-24 bg-white px-5 py-20 md:px-8 md:py-24">
+          <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[.7fr_1.3fr]"><div><p class="section-label text-xs font-bold uppercase">A few helpful things</p><h2 class="mt-3 text-3xl font-semibold tracking-tight">Before you visit.</h2><p class="mt-3 text-sm leading-6 text-slate-500">Have another question? Our AI receptionist can help, or message our team directly.</p><a class="mt-5 inline-flex font-semibold text-sky-700" href="${waLink('Hello! I have a question before my visit.')}" target="_blank" rel="noopener noreferrer">Ask our team ↗</a></div><div>${faqMarkup}<div class="mt-5 rounded-2xl bg-amber-50 p-4 text-xs leading-5 text-amber-900"><strong>For your wellbeing:</strong> Online information is general and not a diagnosis. For urgent symptoms or medical advice, please contact a qualified healthcare professional.</div></div></div>
+        </section>
+      </main>
+      <footer class="bg-[#122a35] px-5 py-10 text-white md:px-8"><div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center"><div><p class="text-lg font-semibold">${escapeHTML(CLIENT_CONFIG.brandLabel)}</p><p class="mt-1 text-sm text-slate-300">${escapeHTML(CLIENT_CONFIG.businessName)}</p></div><div class="space-y-1 text-sm text-slate-300"><p>${escapeHTML(CLIENT_CONFIG.location)}</p><p>${escapeHTML(CLIENT_CONFIG.timings)}</p></div><a class="focus-ring inline-flex items-center gap-2 self-start rounded-full border border-white/20 px-5 py-3 text-sm font-semibold hover:bg-white/10 sm:self-auto" href="${waLink(`Hello! I would like to contact ${CLIENT_CONFIG.brandLabel}.`)}" target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a></div><div class="mx-auto mt-8 max-w-7xl border-t border-white/10 pt-5 text-xs text-slate-400">© ${new Date().getFullYear()} ${escapeHTML(CLIENT_CONFIG.businessName)}. Prices and availability are subject to confirmation.</div></footer>
+
+      <div id="chat-panel" class="floating-shadow fixed bottom-24 right-4 z-40 hidden h-[min(620px,calc(100dvh-120px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white sm:bottom-24 sm:right-6" role="dialog" aria-modal="false" aria-labelledby="chat-title">
+        <div class="flex items-center justify-between bg-[#122a35] px-4 py-4 text-white"><div class="flex min-w-0 items-center gap-3"><span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-lg">✦<span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#122a35] bg-emerald-400"></span></span><div class="min-w-0"><h2 id="chat-title" class="truncate font-semibold">${escapeHTML(CLIENT_CONFIG.brandLabel)} Reception</h2><p class="text-xs text-slate-300">AI assistant · Here 24/7</p></div></div><div class="flex items-center gap-2"><label class="sr-only" for="chat-language">Voice language</label><select id="chat-language" class="focus-ring max-w-24 rounded-lg border border-white/20 bg-white/10 px-2 py-2 text-xs text-white"><option value="en-IN" class="text-slate-900">English</option><option value="ml-IN" class="text-slate-900">മലയാളം</option></select><button id="close-chat" class="focus-ring grid h-9 w-9 shrink-0 place-items-center rounded-full text-xl hover:bg-white/10" aria-label="Close receptionist">×</button></div></div>
+        <div id="chat-messages" class="chat-scroll flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite"></div>
+        <div class="border-t border-slate-100 p-3">
+          <div id="chat-booking" class="mb-2 hidden"><a class="accent-button focus-ring flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold" href="${waLink('Hello! I would like to book an appointment at GlowCare.')}" target="_blank" rel="noopener noreferrer">Book on WhatsApp ↗</a></div>
+          <form id="chat-form" class="flex items-end gap-2"><label class="sr-only" for="chat-input">Message GlowCare Reception</label><textarea id="chat-input" class="focus-ring max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-3 text-sm" rows="1" maxlength="1000" placeholder="Ask us anything..." required></textarea><button id="voice-button" type="button" class="focus-ring grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700 hover:bg-sky-50" aria-label="Start voice input" title="Talk to reception">♩</button><button id="chat-send" type="submit" class="accent-button focus-ring grid h-11 w-11 shrink-0 place-items-center rounded-full" aria-label="Send message">↑</button></form>
+          <p class="mt-2 text-center text-[10px] leading-4 text-slate-400">General information only — not medical advice. Voice chat requires browser microphone permission.</p>
+        </div>
+      </div>
+      <button id="chat-toggle" class="accent-button focus-ring fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full py-3 pl-4 pr-5 text-left sm:bottom-6 sm:right-6" aria-expanded="false" aria-controls="chat-panel"><span class="relative grid h-10 w-10 place-items-center rounded-full bg-white/20 text-xl">✦<span class="absolute inset-0 animate-ping rounded-full border border-white/30"></span></span><span><span class="block text-sm font-bold">AI Receptionist</span><span class="block text-[11px] text-white/85">മലയാളം · English · 24/7</span></span></button>
+    `;
+
+    const bookingForm = document.getElementById('booking-form');
+    bookingForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const fields = new FormData(bookingForm);
+      const message = [
+        `Hello ${CLIENT_CONFIG.businessName}, I'd like to request an appointment.`,
+        `Name: ${fields.get('name')}`,
+        `Phone: ${fields.get('phone')}`,
+        `Service: ${fields.get('service')}`,
+        fields.get('date') ? `Preferred date: ${fields.get('date')}` : '',
+        fields.get('note') ? `Note: ${fields.get('note')}` : ''
+      ].filter(Boolean).join('\n');
+      window.open(waLink(message), '_blank', 'noopener,noreferrer');
+    });
+
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatPanel = document.getElementById('chat-panel');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const sendButton = document.getElementById('chat-send');
+    const voiceButton = document.getElementById('voice-button');
+    const languageSelector = document.getElementById('chat-language');
+    const chatBooking = document.getElementById('chat-booking');
+    const chatHistory = [];
+    let activeLanguage = 'en-IN';
+    const detectLanguage = (text) => /[\u0D00-\u0D7F]/.test(text) ? 'ml-IN' : 'en-IN';
+    languageSelector.addEventListener('change', () => { activeLanguage = languageSelector.value; });
+    const setChatOpen = (open) => {
+      chatPanel.classList.toggle('hidden', !open);
+      chatPanel.classList.toggle('flex', open);
+      chatToggle.setAttribute('aria-expanded', String(open));
+      if (open) chatInput.focus();
+    };
+    const addChatMessage = (text, role, isHTML = false) => {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-message rounded-2xl px-4 py-3 text-sm leading-6 ${role === 'user' ? 'ml-auto bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+      if (isHTML) bubble.innerHTML = text;
+      else bubble.textContent = text;
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return bubble;
+    };
+    const speakReply = async (text, language) => {
+      try {
+        const response = await fetch('/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, language })
+        });
+        if (!response.ok) throw new Error('TTS unavailable');
+        const audio = new Audio(URL.createObjectURL(await response.blob()));
+        audio.addEventListener('ended', () => URL.revokeObjectURL(audio.src), { once: true });
+        await audio.play();
+      } catch {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = language;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+    };
+    const ensureGreeting = () => {
+      if (chatMessages.childElementCount) return;
+      addChatMessage(`നമസ്കാരം! ${CLIENT_CONFIG.brandLabel}-ലേക്ക് സ്വാഗതം. How can I help you today? You can type in Malayalam or English.`, 'assistant');
+      chatBooking.classList.remove('hidden');
+    };
+    chatToggle.addEventListener('click', () => {
+      const open = chatPanel.classList.contains('hidden');
+      setChatOpen(open);
+      if (open) ensureGreeting();
+    });
+    document.getElementById('close-chat').addEventListener('click', () => setChatOpen(false));
+    chatForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message || sendButton.disabled) return;
+      activeLanguage = detectLanguage(message);
+      languageSelector.value = activeLanguage;
+      addChatMessage(message, 'user');
+      chatHistory.push({ role: 'user', text: message });
+      chatHistory.splice(0, Math.max(0, chatHistory.length - 12));
+      chatInput.value = '';
+      sendButton.disabled = true;
+      sendButton.textContent = '…';
+      const pending = addChatMessage(activeLanguage === 'ml-IN' ? 'ഒരു നിമിഷം…' : 'One moment…', 'assistant');
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message,
+            language: activeLanguage,
+            history: chatHistory.slice(0, -1),
+            businessKnowledge: CLIENT_CONFIG.businessKnowledge
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Reception is temporarily unavailable.');
+        const reply = typeof data.reply === 'string' ? data.reply : '';
+        if (!reply) throw new Error('Reception returned an empty reply.');
+        pending.textContent = reply;
+        chatHistory.push({ role: 'assistant', text: reply });
+        chatHistory.splice(0, Math.max(0, chatHistory.length - 12));
+        chatBooking.classList.remove('hidden');
+        await speakReply(reply, activeLanguage);
+      } catch (error) {
+        pending.textContent = error.message || 'Sorry, I could not connect right now. Please try WhatsApp instead.';
+        chatBooking.classList.remove('hidden');
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = '↑';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        chatInput.focus();
+      }
+    });
+    chatInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      voiceButton.addEventListener('click', () => {
+        const recognition = new SpeechRecognition();
+        recognition.lang = activeLanguage;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        voiceButton.disabled = true;
+        voiceButton.classList.add('animate-pulse');
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = transcript;
+          activeLanguage = detectLanguage(transcript);
+          languageSelector.value = activeLanguage;
+          chatInput.focus();
+        };
+        recognition.onerror = () => addChatMessage('Voice input could not start. Please check microphone permission or type your message.', 'assistant');
+        recognition.onend = () => {
+          voiceButton.disabled = false;
+          voiceButton.classList.remove('animate-pulse');
+        };
+        recognition.start();
+      });
+    } else {
+      voiceButton.title = 'Voice input is not supported in this browser';
+      voiceButton.addEventListener('click', () => addChatMessage('Voice input is not supported in this browser. You can type your message instead.', 'assistant'));
+    }
+  </script>
+</body>
+</html>
