@@ -1,0 +1,1 @@
+Whenever creating or customizing a website that needs images, always run `python fetch_images.py "<topic>" <count>` first in the terminal to retrieve real, verified Pixabay image URLs instead of guessing URLs.
